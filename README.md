@@ -54,33 +54,11 @@ Written design, trade-offs and scaling model: **[docs/ARCHITECTURE.md](docs/ARCH
 
 PHP 7.4+ (tested on 8.3) · MySQL 5.7+ / MariaDB 10.3+ · Apache, LiteSpeed or nginx · HTTPS · vanilla JavaScript (AudioWorklet, Canvas, Fetch). No build step, no Node.js or WebSocket server in production.
 
-## Quick start
-
-Requirements, install and upgrade steps, nginx rules and troubleshooting are in **[docs/ENGINEERING_NOTES.md](docs/ENGINEERING_NOTES.md)**. In short:
-
-```text
-1. Create a database and import  database/learncast.sql
-2. Copy dbcon/config.local.php.example to dbcon/config.local.php and fill in your credentials and site_url
-3. Create the first administrator:  php tools/create_admin.php "Ada" "Okafor" you@example.com 'a-strong-password'
-4. Open /admin/, schedule a class, then press "Open studio" and "Go live" (HTTPS is required for microphone and screen capture)
-```
-
 ## Capacity and verification status
 
 - **Measured in development** (Chromium with simulated uplink limits, PHP limited to 10 workers, up to 8 extra synthetic viewers): voice about **0.7 s** one way and board about **0.9 s**, with no lost strokes, against 6 to 14 s and lost data or collapse in the original design.
 - **Design target: 1,000 viewers per class.** The architecture is built for it and `tests/load_1000.js` simulates the full class (join, polling, chat, reactions, hands, polls, help buttons, send-out). **Validate it on your own server before relying on it**: plan for a dedicated server, a 1 Gbps unmetered port, and a CDN if you want headroom.
 - Honest limits: about 0.7 s one-way delay (fine for teaching and questions, not for rapid conversation); one student speaker at a time; no student video; media files are readable by anyone who holds the room token.
-
-## Repository map
-
-```text
-admin/        administrator dashboard and API
-classroom/    instructor studio, student room, live engine (api/ and js/)
-inc/          shared PHP: boot, security, room helpers, UI
-database/     schema and upgrade scripts
-tests/        end-to-end checks, codec tests, load-test harness (tests/load_1000.js)
-docs/         architecture, features, presentation outline, figures
-```
 
 <!-- Add your licence here (for example a LICENSE file) before publishing. -->
 

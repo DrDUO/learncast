@@ -60,6 +60,5 @@ PHP 7.4+ (tested on 8.3) · MySQL 5.7+ / MariaDB 10.3+ · Apache, LiteSpeed or n
 - **Design target: 1,000 viewers per class.** The architecture is built for it and `tests/load_1000.js` simulates the full class (join, polling, chat, reactions, hands, polls, help buttons, send-out). **Validate it on your own server before relying on it**: plan for a dedicated server, a 1 Gbps unmetered port, and a CDN if you want headroom.
 - Honest limits: about 0.7 s one-way delay (fine for teaching and questions, not for rapid conversation); one student speaker at a time; no student video; media files are readable by anyone who holds the room token.
 
-<!-- Add your licence here (for example a LICENSE file) before publishing. -->
-
-&copy; LearnCast
+## License
+_© DUO. All Rights Reserved_
